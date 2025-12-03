@@ -1,0 +1,41 @@
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+### Maven Wrapper ###
+.mvn/
+mvnw
+mvnw.cmd
+
+### Logs ###
+*.log
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### VS Code ###
+.vscode/
+
+### NetBeans ###
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+build/
+
+### OS files ###
+.DS_Store
+Thumbs.db
+
+### Backup / temp ###
+*.tmp
+*.bak

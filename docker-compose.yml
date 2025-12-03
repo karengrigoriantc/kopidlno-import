@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    container_name: kopidlno-db
+    environment:
+      POSTGRES_DB: kopidlno
+      POSTGRES_USER: kopidlno
+      POSTGRES_PASSWORD: kopidlno
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kopidlno -d kopidlno"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: kopidlno-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: kopidlno
+      DB_USERNAME: kopidlno
+      DB_PASSWORD: kopidlno
+      logging.level.cz.trixi.kopidlno: DEBUG
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
